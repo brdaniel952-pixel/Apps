@@ -1,0 +1,802 @@
+diff --git a/app_pojavlauncher/build.gradle b/app_pojavlauncher/build.gradle
+index f24df21..965bb35 100644
+--- a/app_pojavlauncher/build.gradle
++++ b/app_pojavlauncher/build.gradle
+@@ -74,7 +74,7 @@ android {
+     }
+ 
+     defaultConfig {
+-        applicationId "git.artdeell.mojo"
++        applicationId "com.nebula.launcher"
+         minSdkVersion 21
+         targetSdkVersion 35
+         versionCode getDateSeconds()
+@@ -103,8 +103,8 @@ android {
+             shrinkResources false
+             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+             signingConfig signingConfigs.customDebug
+-            resValue 'string', 'application_package', 'git.artdeell.mojo.debug'
+-            resValue 'string', 'storageProviderAuthorities', 'git.artdeell.mojo.scoped.gamefolder.debug'
++            resValue 'string', 'application_package', 'com.nebula.launcher.debug'
++            resValue 'string', 'storageProviderAuthorities', 'com.nebula.launcher.scoped.gamefolder.debug'
+         }
+         proguard {
+             initWith debug
+@@ -123,8 +123,8 @@ android {
+             // defaultConfig already set
+             // multiDexEnabled = true
+             // debuggable = true
+-            resValue 'string', 'storageProviderAuthorities', 'git.artdeell.mojo.scoped.gamefolder'
+-            resValue 'string', 'application_package', 'git.artdeell.mojo'
++            resValue 'string', 'storageProviderAuthorities', 'com.nebula.launcher.scoped.gamefolder'
++            resValue 'string', 'application_package', 'com.nebula.launcher'
+         }
+         gplay {
+             initWith release
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_nebula_bottom.xml b/app_pojavlauncher/src/main/res/drawable/bg_nebula_bottom.xml
+new file mode 100644
+index 0000000..744f906
+--- /dev/null
++++ b/app_pojavlauncher/src/main/res/drawable/bg_nebula_bottom.xml
+@@ -0,0 +1,5 @@
++<?xml version="1.0" encoding="utf-8"?>
++<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
++    <solid android:color="@color/background_bottom_bar"/>
++    <corners android:topLeftRadius="24dp" android:topRightRadius="24dp"/>
++</shape>
+diff --git a/app_pojavlauncher/src/main/res/drawable/bg_nebula_card.xml b/app_pojavlauncher/src/main/res/drawable/bg_nebula_card.xml
+new file mode 100644
+index 0000000..66a6238
+--- /dev/null
++++ b/app_pojavlauncher/src/main/res/drawable/bg_nebula_card.xml
+@@ -0,0 +1,11 @@
++<?xml version="1.0" encoding="utf-8"?>
++<ripple xmlns:android="http://schemas.android.com/apk/res/android"
++    android:color="#40A78BFA">
++    <item>
++        <shape android:shape="rectangle">
++            <solid android:color="@color/card_background"/>
++            <stroke android:width="1dp" android:color="@color/card_stroke"/>
++            <corners android:radius="16dp"/>
++        </shape>
++    </item>
++</ripple>
+diff --git a/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml b/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml
+index b721e13..83b2034 100644
+--- a/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml
++++ b/app_pojavlauncher/src/main/res/layout/fragment_launcher.xml
+@@ -11,6 +11,8 @@
+ 	android:background="@color/background_app"
+ 	>
+ 	<ScrollView
++		android:paddingTop="@dimen/_6sdp"
++		android:clipToPadding="false"
+ 		android:layout_width="match_parent"
+ 		android:layout_height="0dp"
+ 		app:layout_constraintTop_toTopOf="parent"
+@@ -119,7 +121,7 @@
+ 		android:id="@+id/_background_display_view"
+ 		android:layout_width="match_parent"
+ 		android:layout_height="0dp"
+-		android:background="@color/background_bottom_bar"
++		android:background="@drawable/bg_nebula_bottom"
+ 		android:translationZ="-1dp"
+ 
+ 		app:layout_constraintBottom_toBottomOf="parent"
+diff --git a/app_pojavlauncher/src/main/res/values-af/strings.xml b/app_pojavlauncher/src/main/res/values-af/strings.xml
+index b0215c1..c3f7381 100644
+--- a/app_pojavlauncher/src/main/res/values-af/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-af/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ar/strings.xml b/app_pojavlauncher/src/main/res/values-ar/strings.xml
+index 0c429d2..d158f3a 100644
+--- a/app_pojavlauncher/src/main/res/values-ar/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ar/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition for Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition for Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-az-rAZ/strings.xml b/app_pojavlauncher/src/main/res/values-az-rAZ/strings.xml
+index 33ab059..b9e1e96 100644
+--- a/app_pojavlauncher/src/main/res/values-az-rAZ/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-az-rAZ/strings.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition Android üçün)</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition Android üçün)</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ba/strings.xml b/app_pojavlauncher/src/main/res/values-ba/strings.xml
+index 5aa3529..bf4bf69 100644
+--- a/app_pojavlauncher/src/main/res/values-ba/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ba/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Android өсөн Minecraft: Java Edition)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Android өсөн Minecraft: Java Edition)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ca/strings.xml b/app_pojavlauncher/src/main/res/values-ca/strings.xml
+index b979e83..b648cc9 100644
+--- a/app_pojavlauncher/src/main/res/values-ca/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ca/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition per Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition per Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-cs/strings.xml b/app_pojavlauncher/src/main/res/values-cs/strings.xml
+index d5a5cee..03d9837 100644
+--- a/app_pojavlauncher/src/main/res/values-cs/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-cs/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition pro Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition pro Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-da/strings.xml b/app_pojavlauncher/src/main/res/values-da/strings.xml
+index afbac93..9868af2 100644
+--- a/app_pojavlauncher/src/main/res/values-da/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-da/strings.xml
+@@ -2,7 +2,7 @@
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+     <string name="app_name">Are </string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-de/strings.xml b/app_pojavlauncher/src/main/res/values-de/strings.xml
+index 57ff47f..3c63350 100644
+--- a/app_pojavlauncher/src/main/res/values-de/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-de/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition für Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition für Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-el/strings.xml b/app_pojavlauncher/src/main/res/values-el/strings.xml
+index 59882e4..078eb40 100644
+--- a/app_pojavlauncher/src/main/res/values-el/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-el/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition για Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition για Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-en-rGB/strings.xml b/app_pojavlauncher/src/main/res/values-en-rGB/strings.xml
+index 77a37b8..187015f 100644
+--- a/app_pojavlauncher/src/main/res/values-en-rGB/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-en-rGB/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition for Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition for Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-es/strings.xml b/app_pojavlauncher/src/main/res/values-es/strings.xml
+index 4351f91..a903194 100644
+--- a/app_pojavlauncher/src/main/res/values-es/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-es/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition para Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition para Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-et-rEE/strings.xml b/app_pojavlauncher/src/main/res/values-et-rEE/strings.xml
+index 580c669..58a3a99 100644
+--- a/app_pojavlauncher/src/main/res/values-et-rEE/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-et-rEE/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition Androidile)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition Androidile)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-fi/strings.xml b/app_pojavlauncher/src/main/res/values-fi/strings.xml
+index 8653aa6..efd917a 100644
+--- a/app_pojavlauncher/src/main/res/values-fi/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-fi/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition Androidille)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition Androidille)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-fil/strings.xml b/app_pojavlauncher/src/main/res/values-fil/strings.xml
+index 43a4cdc..e52bf32 100644
+--- a/app_pojavlauncher/src/main/res/values-fil/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-fil/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition for Android) Translation By Justine Victorino or EnderProJustine</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition for Android) Translation By Justine Victorino or EnderProJustine</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-fr/strings.xml b/app_pojavlauncher/src/main/res/values-fr/strings.xml
+index a2c130a..c025bd8 100644
+--- a/app_pojavlauncher/src/main/res/values-fr/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-fr/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition pour Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition pour Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-hi/strings.xml b/app_pojavlauncher/src/main/res/values-hi/strings.xml
+index 3e748d6..017b5ba 100644
+--- a/app_pojavlauncher/src/main/res/values-hi/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-hi/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition Android के लिए )</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition Android के लिए )</string>
++    <string name="app_short_name">Nebula Launcher</string>
+ 
+     <!-- Action bar part -->
+ 
+diff --git a/app_pojavlauncher/src/main/res/values-hu/strings.xml b/app_pojavlauncher/src/main/res/values-hu/strings.xml
+index 7f215f8..f2921a2 100644
+--- a/app_pojavlauncher/src/main/res/values-hu/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-hu/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition Android-hoz)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition Android-hoz)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-in/strings.xml b/app_pojavlauncher/src/main/res/values-in/strings.xml
+index 395af99..be1a578 100644
+--- a/app_pojavlauncher/src/main/res/values-in/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-in/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition untuk Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition untuk Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-it/strings.xml b/app_pojavlauncher/src/main/res/values-it/strings.xml
+index 9ed8c27..aebc81f 100644
+--- a/app_pojavlauncher/src/main/res/values-it/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-it/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition su Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition su Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-iw/strings.xml b/app_pojavlauncher/src/main/res/values-iw/strings.xml
+index 620cabd..cf3cb88 100644
+--- a/app_pojavlauncher/src/main/res/values-iw/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-iw/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition for Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition for Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ja/strings.xml b/app_pojavlauncher/src/main/res/values-ja/strings.xml
+index 2d652a0..bdf4373 100644
+--- a/app_pojavlauncher/src/main/res/values-ja/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ja/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition for Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition for Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-kk/strings.xml b/app_pojavlauncher/src/main/res/values-kk/strings.xml
+index 3219d68..da9a57f 100644
+--- a/app_pojavlauncher/src/main/res/values-kk/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-kk/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Android-ке арналған Minecraft: Java Edition)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Android-ке арналған Minecraft: Java Edition)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ko/strings.xml b/app_pojavlauncher/src/main/res/values-ko/strings.xml
+index 1909ddc..14eeed8 100644
+--- a/app_pojavlauncher/src/main/res/values-ko/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ko/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Android용 Minecraft 자바 에디션 버전 구동기)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Android용 Minecraft 자바 에디션 버전 구동기)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-la/strings.xml b/app_pojavlauncher/src/main/res/values-la/strings.xml
+index f169996..3fce73d 100644
+--- a/app_pojavlauncher/src/main/res/values-la/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-la/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition quia Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition quia Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-lt/strings.xml b/app_pojavlauncher/src/main/res/values-lt/strings.xml
+index df734bd..0a83b03 100644
+--- a/app_pojavlauncher/src/main/res/values-lt/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-lt/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition skirta Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition skirta Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ms/strings.xml b/app_pojavlauncher/src/main/res/values-ms/strings.xml
+index b5d0f25..e090594 100644
+--- a/app_pojavlauncher/src/main/res/values-ms/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ms/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition untuk Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition untuk Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-nl/strings.xml b/app_pojavlauncher/src/main/res/values-nl/strings.xml
+index c530346..a781e08 100644
+--- a/app_pojavlauncher/src/main/res/values-nl/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-nl/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition voor Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition voor Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-no/strings.xml b/app_pojavlauncher/src/main/res/values-no/strings.xml
+index c322bff..1d3ff0c 100644
+--- a/app_pojavlauncher/src/main/res/values-no/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-no/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition for Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition for Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-pl/strings.xml b/app_pojavlauncher/src/main/res/values-pl/strings.xml
+index 9fe2b92..1d901cb 100644
+--- a/app_pojavlauncher/src/main/res/values-pl/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-pl/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition dla Androida)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition dla Androida)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-pt-rBR/strings.xml b/app_pojavlauncher/src/main/res/values-pt-rBR/strings.xml
+index 18f9de6..cf47edf 100644
+--- a/app_pojavlauncher/src/main/res/values-pt-rBR/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-pt-rBR/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition para Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition para Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-pt/strings.xml b/app_pojavlauncher/src/main/res/values-pt/strings.xml
+index 8db9b65..bc8f394 100644
+--- a/app_pojavlauncher/src/main/res/values-pt/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-pt/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition para Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition para Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ro/strings.xml b/app_pojavlauncher/src/main/res/values-ro/strings.xml
+index 3c2e7d2..28b26bc 100644
+--- a/app_pojavlauncher/src/main/res/values-ro/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ro/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition pentru Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition pentru Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-rpr/strings.xml b/app_pojavlauncher/src/main/res/values-rpr/strings.xml
+index e70a8e0..b91fd1d 100644
+--- a/app_pojavlauncher/src/main/res/values-rpr/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-rpr/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition для Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition для Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-ru/strings.xml b/app_pojavlauncher/src/main/res/values-ru/strings.xml
+index d15d81c..919e212 100644
+--- a/app_pojavlauncher/src/main/res/values-ru/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-ru/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition для Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition для Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-sk-rSK/strings.xml b/app_pojavlauncher/src/main/res/values-sk-rSK/strings.xml
+index 5ffd900..a19612e 100644
+--- a/app_pojavlauncher/src/main/res/values-sk-rSK/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-sk-rSK/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition pre Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition pre Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-sr/strings.xml b/app_pojavlauncher/src/main/res/values-sr/strings.xml
+index d1cf35b..d4867ca 100644
+--- a/app_pojavlauncher/src/main/res/values-sr/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-sr/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition за Андроид)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition за Андроид)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-sv/strings.xml b/app_pojavlauncher/src/main/res/values-sv/strings.xml
+index 49fa191..5e1100b 100644
+--- a/app_pojavlauncher/src/main/res/values-sv/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-sv/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition för Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition för Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-th/strings.xml b/app_pojavlauncher/src/main/res/values-th/strings.xml
+index bca79e6..6a88754 100644
+--- a/app_pojavlauncher/src/main/res/values-th/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-th/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: รุ่น Java สำหรับ Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: รุ่น Java สำหรับ Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-tr/strings.xml b/app_pojavlauncher/src/main/res/values-tr/strings.xml
+index 4c27473..019d47f 100644
+--- a/app_pojavlauncher/src/main/res/values-tr/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-tr/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Android için Minecraft: Java Edition)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Android için Minecraft: Java Edition)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-tt/strings.xml b/app_pojavlauncher/src/main/res/values-tt/strings.xml
+index 0389c1f..f5679cc 100644
+--- a/app_pojavlauncher/src/main/res/values-tt/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-tt/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Android өчен Minecraft: Java Edition)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Android өчен Minecraft: Java Edition)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-uk/strings.xml b/app_pojavlauncher/src/main/res/values-uk/strings.xml
+index 80eaa32..97df4bf 100644
+--- a/app_pojavlauncher/src/main/res/values-uk/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-uk/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition для Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition для Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-vi/strings.xml b/app_pojavlauncher/src/main/res/values-vi/strings.xml
+index f2fbfce..7e32904 100644
+--- a/app_pojavlauncher/src/main/res/values-vi/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-vi/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+ <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition cho Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition cho Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+ 
+     <!-- Action bar part -->
+ 
+diff --git a/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml b/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml
+index fada14f..2012e32 100644
+--- a/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-zh-rCN/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher（适用于 Android 的《Minecraft：Java版》）</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher（适用于 Android 的《Minecraft：Java版》）</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml b/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml
+index 28eb54b..e12e2e8 100644
+--- a/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml
++++ b/app_pojavlauncher/src/main/res/values-zh-rTW/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher（適用於 Android 的 Minecraft Java 版）</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher（適用於 Android 的 Minecraft Java 版）</string>
++    <string name="app_short_name">Nebula Launcher</string>
+     <!-- Action bar part -->
+     <!-- Languages list part -->
+     <!-- Login strings -->
+diff --git a/app_pojavlauncher/src/main/res/values/colors.xml b/app_pojavlauncher/src/main/res/values/colors.xml
+index 5d0731b..d82d355 100644
+--- a/app_pojavlauncher/src/main/res/values/colors.xml
++++ b/app_pojavlauncher/src/main/res/values/colors.xml
+@@ -3,14 +3,18 @@
+     <color name="control_button_color">#4CC4C4C4</color>
+     <color name="control_button_pressed_color">#4D000000</color>
+ 
+-    <color name="minebutton_color">#91dffb</color>
+-    <color name="background_app">#181818</color>
++    <!-- Nebula: tema morado oscuro -->
++    <color name="minebutton_color">#8B5CF6</color>
++    <color name="background_app">#0F0B1A</color>
+     <color name="divider">@color/background_overlay</color>
+-    <color name="background_overlay">#464646</color>
+-    <color name="background_status_bar">#242424</color>
+-    <color name="background_bottom_bar">#232323</color>
++    <color name="background_overlay">#2E2448</color>
++    <color name="background_status_bar">#0F0B1A</color>
++    <color name="background_bottom_bar">#1A1330</color>
+     <color name="icon_outline_color">#FFFFFF</color>
++    <color name="card_background">#1E1636</color>
++    <color name="card_stroke">#3B2E63</color>
++    <color name="accent_glow">#A78BFA</color>
+ 
+     <color name="primary_text">#FFFFFF</color>
+-    <color name="secondary_text">#B2B2B2</color>
+-</resources>
+\ No newline at end of file
++    <color name="secondary_text">#B8AEDB</color>
++</resources>
+diff --git a/app_pojavlauncher/src/main/res/values/strings.xml b/app_pojavlauncher/src/main/res/values/strings.xml
+index de00df9..5e249e7 100644
+--- a/app_pojavlauncher/src/main/res/values/strings.xml
++++ b/app_pojavlauncher/src/main/res/values/strings.xml
+@@ -1,8 +1,8 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+     <!-- App name part -->
+-    <string name="app_name">MojoLauncher (Minecraft: Java Edition for Android)</string>
+-    <string name="app_short_name">MojoLauncher</string>
++    <string name="app_name">Nebula Launcher (Minecraft: Java Edition for Android)</string>
++    <string name="app_short_name">Nebula Launcher</string>
+ 
+     <!-- Action bar part -->
+ 
+diff --git a/app_pojavlauncher/src/main/res/values/styles.xml b/app_pojavlauncher/src/main/res/values/styles.xml
+index 4da162a..bf6b5c2 100644
+--- a/app_pojavlauncher/src/main/res/values/styles.xml
++++ b/app_pojavlauncher/src/main/res/values/styles.xml
+@@ -24,7 +24,11 @@
+     </style>
+ 
+     <style name="LauncherMenuButton.Universal" parent="LauncherMenuButton">
+-        <item name="android:layout_height">@dimen/_66sdp</item>
++        <item name="android:layout_height">@dimen/_56sdp</item>
++        <item name="android:background">@drawable/bg_nebula_card</item>
++        <item name="android:layout_marginHorizontal">@dimen/_8sdp</item>
++        <item name="android:layout_marginTop">@dimen/_6sdp</item>
++        <item name="android:textColor">@color/primary_text</item>
+     </style>
+ 
+     <style name="ThickDivider">
