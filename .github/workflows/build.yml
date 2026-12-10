@@ -34,19 +34,61 @@ jobs:
           name: output-aar
           path: mojo/app_pojavlauncher/libs
 
+      - name: Instalar JDK 8 y 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+
+      - name: Preparar caciocavallo
+        run: |
+          set -e
+          SERVE="$GITHUB_WORKSPACE/cacio-serve"
+          dest() { echo "$SERVE/$1/$2/master-SNAPSHOT/$2-master-SNAPSHOT.jar"; }
+          fetch() {
+            d=$(dest "$1" "$2"); mkdir -p "$(dirname "$d")"
+            curl -fsSL --retry 3 -o "$d" "https://jitpack.io/com/github/MojoLauncher/$1/$2/master-SNAPSHOT/$2-master-SNAPSHOT.jar" || rm -f "$d"
+          }
+          fetch caciocavallo cacio-shared
+          fetch caciocavallo cacio-androidnw
+          fetch caciocavallo17 cacio-shared
+          fetch caciocavallo17 cacio-tta
+
+          if [ ! -f "$(dest caciocavallo cacio-shared)" ] || [ ! -f "$(dest caciocavallo cacio-androidnw)" ]; then
+            echo "Compilando caciocavallo desde el codigo..."
+            git clone https://github.com/MojoLauncher/caciocavallo.git cacio8
+            cd cacio8 && git checkout d0efb5aaba3616ee27d1174de0bef647e859bc99
+            JAVA_HOME="$JAVA_HOME_8_X64" mvn -B -q package -DskipTests
+            mkdir -p "$(dirname "$(dest caciocavallo cacio-shared)")" "$(dirname "$(dest caciocavallo cacio-androidnw)")"
+            cp cacio-shared/target/cacio-shared-1.10-SNAPSHOT.jar "$(dest caciocavallo cacio-shared)"
+            cp cacio-androidnw/target/cacio-androidnw-1.10-SNAPSHOT.jar "$(dest caciocavallo cacio-androidnw)"
+            cd ..
+          fi
+
+          if [ ! -f "$(dest caciocavallo17 cacio-shared)" ] || [ ! -f "$(dest caciocavallo17 cacio-tta)" ]; then
+            echo "Compilando caciocavallo17 desde el codigo..."
+            git clone https://github.com/MojoLauncher/caciocavallo17.git cacio17
+            cd cacio17 && git checkout ff22b6c2a88f2a777a14eeb804bd30dd150a66d6
+            JAVA_HOME="$JAVA_HOME_17_X64" mvn -B -q package -DskipTests
+            mkdir -p "$(dirname "$(dest caciocavallo17 cacio-shared)")" "$(dirname "$(dest caciocavallo17 cacio-tta)")"
+            cp cacio-shared/target/cacio-shared-1.18-SNAPSHOT.jar "$(dest caciocavallo17 cacio-shared)"
+            cp cacio-tta/target/cacio-tta-1.18-SNAPSHOT.jar "$(dest caciocavallo17 cacio-tta)"
+            cd ..
+          fi
+          find "$SERVE" -name "*.jar"
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.14.3"
 
-      - name: Instalar JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
       - name: Compilar APK
         run: |
           cd mojo
+          sed -i 's#https://jitpack.io/com/github/MojoLauncher/#http://127.0.0.1:8765/#' app_pojavlauncher/build.gradle
+          python3 -m http.server 8765 --directory "$GITHUB_WORKSPACE/cacio-serve" >/dev/null 2>&1 &
+          sleep 2
           gradle :app_pojavlauncher:assembleFullDebug
           mkdir -p ../out
           mv app_pojavlauncher/build/outputs/apk/full/debug/app_pojavlauncher-full-debug.apk ../out/NebulaLauncher.apk
